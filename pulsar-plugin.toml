@@ -1,0 +1,15 @@
+# The `pulsar.camera_rigs` plugin's descriptor. A project enables or disables it
+# in its Pulsar.toml (`[plugins]`); disabled, its components are absent and no
+# shake changes the view.
+id = "pulsar.camera_rigs"
+name = "Camera Rigs"
+description = "Camera shake, look-at, rail and crane components"
+enabled_by_default = true
+provides = [
+    { id = "pulsar.camera_rigs.classes", kind = "class", members = ["CameraShakeComponent", "CameraLookAtComponent", "CameraRailComponent", "CameraCraneComponent"], version = 1 },
+]
+requires = [
+    # What a rail rides. Without splines a rail stays where it is.
+    { id = "pulsar.splines.api", optional = true },
+]
+root = "camera_rigs_plugin"

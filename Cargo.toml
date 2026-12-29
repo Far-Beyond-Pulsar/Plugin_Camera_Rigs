@@ -1,0 +1,41 @@
+[package]
+name = "camera_rigs_plugin"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Camera rigs (`pulsar.camera_rigs`): the plugin's root crate, the one place it registers everything it contributes"
+autoexamples = false
+
+[features]
+# The plugin as a library of its own, loaded by the editor from plugins/editor:
+# cargo build -p <this package> --release --features dll
+dll = ["editor", "dep:plugin_editor_api", "plugin_editor_api/editor", "plugin_editor_api/shared-dylibs"]
+# The plugin has no editor-only registration (its settings are edited in
+# Details); the installed set enables `editor` on every root.
+editor = []
+
+[dependencies]
+# The plugin library's editor plugin entry point (feature `dll`).
+plugin_editor_api = { workspace = true, optional = true }
+# The plugin gate and the builder its registrations go through.
+pulsar_plugins = { workspace = true }
+# The plugin's crates.
+camera_rigs_component = { workspace = true }
+# The engine seams the plugin registers into.
+engine_backend = { path = "../../../crates/core/engine_backend", default-features = false }
+pulsar_world_registry = { workspace = true }
+
+[dev-dependencies]
+pulsar_events = { workspace = true }
+pulsar_scenedb = { workspace = true }
+pulsar_scene_model = { workspace = true }
+splines_plugin = { workspace = true }
+splines_component = { workspace = true }
+glam = { workspace = true }
+
+[lints]
+workspace = true
+
+# Also the plugin as a library of its own (feature `dll`, loaded by the editor).
+[lib]
+crate-type = ["cdylib", "rlib"]

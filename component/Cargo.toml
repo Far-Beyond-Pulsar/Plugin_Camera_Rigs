@@ -1,0 +1,33 @@
+[package]
+name = "camera_rigs_component"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Camera rigs (pulsar.camera_rigs): the shake, look-at, rail and crane components, their math and the steps that drive them"
+
+[dependencies]
+engine_class_derive = { workspace = true }
+pulsar_reflection = { workspace = true }
+pulsar_scenedb = { workspace = true }
+pulsar_world_registry = { workspace = true }
+pulsar_scene_model = { workspace = true }
+# The view a shake modifies and the lifecycle tables. The game's slim feature
+# set; a path dependency because the workspace table cannot opt out of default
+# features.
+engine_backend = { path = "../../../../crates/core/engine_backend", default-features = false }
+# Where a distance along a spline is.
+splines_api = { workspace = true }
+tracing = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+glam = { workspace = true }
+
+[dev-dependencies]
+pulsar_events = { workspace = true }
+
+[lints]
+workspace = true
+
+# No examples to run.
+[lib]
+doctest = false

@@ -1,0 +1,47 @@
+# The camera rigs plugin's rows of the SceneDB closure ledger
+# (Pulsar-Native's crates/core/scene_inventory/ledger.toml describes the
+# columns).
+
+[[class]]
+name = "CameraShakeComponent"
+category = "Camera"
+world_registered = true
+own_gpu_columns = false
+owner = "camera_rigs_component::shake"
+disposition = "plain component: no GPU rows"
+target_contract = "none"
+test = "plugins/vendor/camera_rigs/tests/rigs.rs (a_shake_moves_the_view_and_never_the_camera)"
+status = "verified"
+
+[[class]]
+name = "CameraLookAtComponent"
+category = "Camera"
+world_registered = true
+own_gpu_columns = false
+owner = "camera_rigs_component::look_at"
+disposition = "plain component: no GPU rows"
+target_contract = "none"
+test = "plugins/vendor/camera_rigs/tests/rigs.rs (a_look_at_keeps_its_limits_and_takes_its_time)"
+status = "verified"
+
+[[class]]
+name = "CameraRailComponent"
+category = "Camera"
+world_registered = true
+own_gpu_columns = false
+owner = "camera_rigs_component::rail"
+disposition = "plain component: no GPU rows"
+target_contract = "none"
+test = "plugins/vendor/camera_rigs/tests/rigs.rs (a_rail_holds_the_camera_and_a_look_at_aims_from_there)"
+status = "verified"
+
+[[class]]
+name = "CameraCraneComponent"
+category = "Camera"
+world_registered = true
+own_gpu_columns = false
+owner = "camera_rigs_component::crane"
+disposition = "plain component: no GPU rows"
+target_contract = "none"
+test = "plugins/vendor/camera_rigs/tests/rigs.rs (a_crane_holds_its_child_at_the_end_of_the_arm)"
+status = "verified"
