@@ -14,7 +14,7 @@ use pulsar_scene_model::{
 };
 use pulsar_scenedb::{Component, Entity, World};
 use pulsar_world_registry::{ComponentRuntimeState, end_session, tick_live_components};
-use splines_component::{CurveAlgorithm, SplineComponent, SplinePoint};
+use splines_component::{CurveAlgorithm, SPLINE_CLASS_NAME, SplineComponent, SplinePoint};
 use splines_plugin as _;
 
 struct Game {
@@ -180,7 +180,7 @@ fn a_rail_holds_the_camera_and_a_look_at_aims_from_there() {
     let track = game.object("track", [10.0, 0.0, 0.0]);
     game.give(
         track,
-        "SplineComponent",
+        SPLINE_CLASS_NAME,
         SplineComponent {
             points: vec![
                 SplinePoint::new([0.0; 3]),
