@@ -1,6 +1,8 @@
 //! The math of the rigs, without a world.
 
-use glam::{DQuat, DVec3, EulerRot};
+use glam::{DQuat, DVec3};
+
+pub use pulsar_scene_model::angles::{angles, rotation, yaw_pitch_to};
 
 /// A number for `(seed, channel, at)`, in `[-1, 1]`, the same on every
 /// machine.
@@ -87,31 +89,6 @@ pub fn approach_angle(current: f32, goal: f32, min: f32, max: f32, step: f32) ->
     let current = wrap_degrees(current).clamp(min, max);
     let goal = wrap_degrees(goal).clamp(min, max);
     current + (goal - current) * step
-}
-
-/// The rotation of a `Transform` with these angles in degrees (YXZ).
-pub fn rotation(pitch: f32, yaw: f32, roll: f32) -> DQuat {
-    DQuat::from_euler(
-        EulerRot::YXZ,
-        f64::from(yaw).to_radians(),
-        f64::from(pitch).to_radians(),
-        f64::from(roll).to_radians(),
-    )
-}
-
-/// `rotation` as `[pitch, yaw, roll]` degrees, pitch within a quarter turn.
-pub fn angles(rotation: DQuat) -> [f32; 3] {
-    let (yaw, pitch, roll) = rotation.to_euler(EulerRot::YXZ);
-    [pitch, yaw, roll].map(|a| a.to_degrees() as f32)
-}
-
-/// The `(yaw, pitch)` in degrees that turn -Z to `direction`. `None` for no
-/// direction.
-pub fn yaw_pitch_to(direction: DVec3) -> Option<(f32, f32)> {
-    let d = direction.try_normalize()?;
-    let yaw = (-d.x).atan2(-d.z);
-    let pitch = d.y.atan2(d.x.hypot(d.z));
-    Some((yaw.to_degrees() as f32, pitch.to_degrees() as f32))
 }
 
 /// Where a crane's head is from its pivot, and how it is turned, in the space

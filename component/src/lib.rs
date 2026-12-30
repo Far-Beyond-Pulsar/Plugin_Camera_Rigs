@@ -12,7 +12,6 @@
 //! nothing; the plugin's root does.
 
 pub mod math;
-mod refs;
 
 mod crane;
 mod look_at;
