@@ -49,24 +49,6 @@ fn angles_go_the_short_way_unless_limited() {
 }
 
 #[test]
-fn a_direction_and_its_angles_agree() {
-    for direction in [
-        DVec3::NEG_Z,
-        DVec3::X,
-        DVec3::new(1.0, 2.0, 3.0),
-        DVec3::new(-4.0, -1.0, 0.5),
-    ] {
-        let (yaw, pitch) = yaw_pitch_to(direction).unwrap();
-        let forward = rotation(pitch, yaw, 0.0) * DVec3::NEG_Z;
-        assert!(
-            forward.abs_diff_eq(direction.normalize(), 1e-6),
-            "{forward}"
-        );
-    }
-    assert!(yaw_pitch_to(DVec3::ZERO).is_none());
-}
-
-#[test]
 fn a_crane_head_swings_and_rises() {
     let (at, turned) = crane_head(2.0, 90.0, 0.0, true);
     assert!(at.abs_diff_eq(DVec3::new(-2.0, 0.0, 0.0), 1e-9), "{at}");

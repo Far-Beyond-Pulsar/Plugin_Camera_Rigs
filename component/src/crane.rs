@@ -1,12 +1,12 @@
 //! A crane: an arm from a base that holds a camera at its end.
 
 use crate::math::{angles, crane_head};
-use crate::refs::Found;
 use engine_class_derive::{engine_class, world_component};
 use glam::DVec3;
 use pulsar_scene_model::{
     SceneWorldExt as _, Transform,
     hierarchy_transform::{parent_matrix, world_matrix_of},
+    object_ref::NamedObject,
 };
 use pulsar_scenedb::{Entity, World};
 
@@ -52,7 +52,7 @@ impl Default for CameraCraneComponent {
 
 /// What a crane found, beside its component.
 #[derive(Default)]
-pub(crate) struct CraneState(Found);
+pub(crate) struct CraneState(NamedObject);
 
 pub(crate) fn step(world: &mut World, instance: Entity, owner: Entity, dt: f32) {
     let mut state = world.remove::<CraneState>(instance).unwrap_or_default();

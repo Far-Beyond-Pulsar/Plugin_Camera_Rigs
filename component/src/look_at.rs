@@ -1,12 +1,12 @@
 //! A camera that turns to face an object.
 
 use crate::math::{angles, approach_angle, damping_step, rotation, yaw_pitch_to};
-use crate::refs::Found;
 use engine_class_derive::{engine_class, world_component};
 use glam::DVec3;
 use pulsar_scene_model::{
     SceneWorldExt as _, Transform,
     hierarchy_transform::{parent_matrix, world_matrix_of},
+    object_ref::NamedObject,
 };
 use pulsar_scenedb::{Entity, World};
 
@@ -54,7 +54,7 @@ impl Default for CameraLookAtComponent {
 
 /// What a look-at found, beside its component.
 #[derive(Default)]
-pub(crate) struct LookAtState(Found);
+pub(crate) struct LookAtState(NamedObject);
 
 pub(crate) fn step(world: &mut World, instance: Entity, owner: Entity, dt: f32) {
     let mut state = world.remove::<LookAtState>(instance).unwrap_or_default();

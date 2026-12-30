@@ -51,7 +51,10 @@ fn look_ats(cx: &mut SystemContext<'_>) {
     }
 }
 
-pub const RAIL: System = System::new("pulsar.camera_rigs.rail", rails).after(&[COMPONENTS]);
+// After what rides splines, so a rail on something a follower carries is
+// placed where that is now. The label is absent without the splines plugin.
+pub const RAIL: System =
+    System::new("pulsar.camera_rigs.rail", rails).after(&[COMPONENTS, "pulsar.splines.follow"]);
 pub const CRANE: System =
     System::new("pulsar.camera_rigs.crane", cranes).after(&[COMPONENTS, "pulsar.camera_rigs.rail"]);
 pub const LOOK_AT: System = System::new("pulsar.camera_rigs.look_at", look_ats)
