@@ -31,6 +31,35 @@ pub(crate) fn build(p: &mut pulsar_plugins::PluginBuilder) {
         ..ClassSpec::default()
     });
 
+    // Copied with what they name, they name the copy.
+    p.add(pulsar_world_registry::ObjectReferenceRegistration {
+        origin: p.origin(),
+        class_name: "CameraRailComponent",
+        visit: |value, visit| {
+            if let Some(it) = value.downcast_mut::<CameraRailComponent>() {
+                visit(&mut it.spline);
+            }
+        },
+    });
+    p.add(pulsar_world_registry::ObjectReferenceRegistration {
+        origin: p.origin(),
+        class_name: "CameraCraneComponent",
+        visit: |value, visit| {
+            if let Some(it) = value.downcast_mut::<CameraCraneComponent>() {
+                visit(&mut it.head);
+            }
+        },
+    });
+    p.add(pulsar_world_registry::ObjectReferenceRegistration {
+        origin: p.origin(),
+        class_name: "CameraLookAtComponent",
+        visit: |value, visit| {
+            if let Some(it) = value.downcast_mut::<CameraLookAtComponent>() {
+                visit(&mut it.target);
+            }
+        },
+    });
+
     // ── The view ────────────────────────────────────────────────────────────
 
     // Shake changes what is drawn, never a Transform.
