@@ -3,13 +3,15 @@
 # shake changes the view.
 id = "pulsar.camera_rigs"
 name = "Camera Rigs"
-description = "Camera shake, look-at, rail and crane components"
+description = "Camera arm collision, shake, look-at, rail and crane components"
 enabled_by_default = true
 provides = [
-    { id = "pulsar.camera_rigs.classes", kind = "class", members = ["CameraShakeComponent", "CameraLookAtComponent", "CameraRailComponent", "CameraCraneComponent"], version = 1 },
+    { id = "pulsar.camera_rigs.classes", kind = "class", members = ["CameraArmComponent", "CameraShakeComponent", "CameraLookAtComponent", "CameraRailComponent", "CameraCraneComponent"], version = 1 },
 ]
 requires = [
     # What a rail rides. Without splines a rail stays where it is.
     { id = "pulsar.splines.api", optional = true },
+    # What an arm sweeps against. Without physics nothing shortens it.
+    { id = "pulsar.physics.api", optional = true },
 ]
 root = "camera_rigs_plugin"

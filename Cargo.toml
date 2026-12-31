@@ -31,6 +31,8 @@ pulsar_scenedb = { workspace = true }
 pulsar_scene_model = { workspace = true }
 splines_plugin = { workspace = true }
 splines_component = { workspace = true }
+helio_component = { workspace = true }
+physics_api = { workspace = true }
 glam = { workspace = true }
 
 [lints]

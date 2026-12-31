@@ -45,3 +45,14 @@ disposition = "plain component: no GPU rows"
 target_contract = "none"
 test = "plugins/vendor/camera_rigs/tests/rigs.rs (a_crane_holds_its_child_at_the_end_of_the_arm)"
 status = "verified"
+
+[[class]]
+name = "CameraArmComponent"
+category = "Camera"
+world_registered = true
+own_gpu_columns = false
+owner = "camera_rigs_component::arm"
+disposition = "plain component: no GPU rows"
+target_contract = "none"
+test = "plugins/vendor/camera_rigs/tests/rigs.rs (a_camera_arm_comes_in_before_a_wall)"
+status = "verified"

@@ -1,8 +1,8 @@
 //! What the camera rigs plugin registers for a game (and the editor).
 
 use camera_rigs_component::{
-    CameraCraneComponent, CameraLookAtComponent, CameraRailComponent, CameraShakeComponent,
-    apply_shakes, systems,
+    CameraArmComponent, CameraCraneComponent, CameraLookAtComponent, CameraRailComponent,
+    CameraShakeComponent, apply_arm, apply_shakes, systems,
 };
 use engine_backend::scene::{
     ClassSpec, ComponentsBuilder, view_modifier::ViewModifierRegistration,
@@ -14,6 +14,7 @@ pub(crate) fn build(p: &mut pulsar_plugins::PluginBuilder) {
     // ── Component classes ───────────────────────────────────────────────────
 
     let mut components = p.components();
+    components.class::<CameraArmComponent>(ClassSpec::default());
     components.class::<CameraShakeComponent>(ClassSpec {
         actor: Some(ActorTable::of_world::<CameraShakeComponent>()),
         ..ClassSpec::default()
@@ -62,7 +63,13 @@ pub(crate) fn build(p: &mut pulsar_plugins::PluginBuilder) {
 
     // ── The view ────────────────────────────────────────────────────────────
 
-    // Shake changes what is drawn, never a Transform.
+    // Both change what is drawn, never a Transform. The arm comes in first (by
+    // name), so a shake moves the camera from where the arm left it.
+    p.add(ViewModifierRegistration {
+        origin: p.origin(),
+        name: "pulsar.camera_rigs.arm",
+        apply: apply_arm,
+    });
     p.add(ViewModifierRegistration {
         origin: p.origin(),
         name: "pulsar.camera_rigs.shake",
