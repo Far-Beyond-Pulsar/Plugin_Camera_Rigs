@@ -15,6 +15,9 @@ pulsar_scene_model = { workspace = true }
 # set; a path dependency because the workspace table cannot opt out of default
 # features.
 engine_backend = { path = "../../../../crates/core/engine_backend", default-features = false }
+# The camera and its arm, and what a sweep along it meets.
+helio_component = { workspace = true }
+physics_api = { workspace = true }
 # Where a distance along a spline is.
 splines_api = { workspace = true }
 tracing = { workspace = true }
