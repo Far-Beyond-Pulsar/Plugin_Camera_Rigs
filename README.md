@@ -1,11 +1,23 @@
-# Plugin_CameraRigs
+# Camera Rigs (`pulsar.camera_rigs`)
 
-`pulsar.camera_rigs` ("Camera Rigs") is a plugin of
-[Pulsar-Native](https://github.com/Far-Beyond-Pulsar/Pulsar-Native). Pulsar-Native vendors this repository as a git
-submodule at `plugins/vendor/camera_rigs`.
+Give your cameras a third-person arm that stops at walls, shake, look-at, a rail and a crane. No sequence or code is needed.
 
-Gameplay uses the rigs with no sequence: add a component to an object and edit it in Details. Every setting is a
-reflected property, so a script or a sequence writes and keys it like any other. The rigs run while the game plays.
+## Getting started
+
+1. Open your project in the Pulsar editor.
+2. Select a camera and use **Add Component** to add a rig, such as `CameraArmComponent`.
+3. Change its settings in Details.
+4. Play the level. The rigs run while the game plays.
+
+## What you need
+
+- [Pulsar-Native](https://github.com/Far-Beyond-Pulsar/Pulsar-Native). The plugin comes with its source (`plugins/vendor/camera_rigs`), so there is nothing else to download. It is on by default. To turn it off for a project, add `"pulsar.camera_rigs" = false` under `[plugins]` in the project's `Pulsar.toml`.
+- Optional: the physics plugin, or a camera arm keeps its length.
+- Optional: the splines plugin, or a camera rail stays where it is.
+
+## Components
+
+Every setting is a reflected property, so a script or a sequence writes and keys it like any other.
 
 | Component | Where it goes | What it does |
 |---|---|---|
@@ -17,12 +29,13 @@ reflected property, so a script or a sequence writes and keys it like any other.
 
 Each frame the rails step first, then the cranes, then the look-ats.
 
-## Crates
+## For developers
+
+Pulsar-Native vendors this repository as a git submodule at `plugins/vendor/camera_rigs`. It builds only inside a Pulsar-Native checkout.
+
+### Crates
 
 | Crate | Path | What |
 |---|---|---|
 | `camera_rigs_component` | `component/` | The components, their math and the steps that drive them |
 | `camera_rigs_plugin` | `.` | The root: the one place the plugin registers what it contributes |
-
-Requires `pulsar.splines.api` (optional): without the splines plugin a rail stays where it is.
-Requires `pulsar.physics.api` (optional): without the physics plugin an arm keeps its length.
